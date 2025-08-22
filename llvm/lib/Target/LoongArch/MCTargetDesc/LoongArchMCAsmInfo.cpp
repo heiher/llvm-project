@@ -14,6 +14,7 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/BinaryFormat/ELF.h"
 #include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCExpr.h"
 #include "llvm/MC/MCStreamer.h"
 #include "llvm/TargetParser/Triple.h"
 
@@ -234,8 +235,8 @@ LoongArchMCExpr::Specifier LoongArch::parseSpecifier(StringRef name) {
       .Default(0);
 }
 
-LoongArchMCAsmInfo::LoongArchMCAsmInfo(const Triple &TT,
-                                       const MCTargetOptions &Options)
+LoongArchMCAsmInfoELF::LoongArchMCAsmInfoELF(const Triple &TT,
+                                             const MCTargetOptions &Options)
     : MCAsmInfoELF(TT, Options) {
   CodePointerSize = CalleeSaveStackSlotSize = TT.isArch64Bit() ? 8 : 4;
   AlignmentIsInBytes = false;
@@ -260,4 +261,19 @@ LoongArchMCAsmInfo::LoongArchMCAsmInfo(const Triple &TT,
     if (HasSpecifier)
       OS << ')';
   };
+}
+
+LoongArchMCAsmInfoMicrosoftCOFF::LoongArchMCAsmInfoMicrosoftCOFF(
+    const Triple &TT, const MCTargetOptions &Options)
+    : MCAsmInfoMicrosoft(Options) {
+  InternalSymbolPrefix = ".L";
+
+  Data16bitsDirective = "\t.hword\t";
+  Data32bitsDirective = "\t.word\t";
+
+  AlignmentIsInBytes = false;
+  SupportsDebugInformation = true;
+  CodePointerSize = 8;
+
+  WinEHEncodingType = WinEH::EncodingType::Itanium;
 }

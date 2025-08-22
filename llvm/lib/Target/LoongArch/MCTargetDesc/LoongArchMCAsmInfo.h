@@ -13,6 +13,7 @@
 #ifndef LLVM_LIB_TARGET_LOONGARCH_MCTARGETDESC_LOONGARCHMCASMINFO_H
 #define LLVM_LIB_TARGET_LOONGARCH_MCTARGETDESC_LOONGARCHMCASMINFO_H
 
+#include "llvm/MC/MCAsmInfoCOFF.h"
 #include "llvm/MC/MCAsmInfoELF.h"
 #include "llvm/MC/MCExpr.h"
 
@@ -38,10 +39,16 @@ public:
   bool getRelaxHint() const { return RelaxHint; }
 };
 
-class LoongArchMCAsmInfo : public MCAsmInfoELF {
+class LoongArchMCAsmInfoELF : public MCAsmInfoELF {
 public:
-  explicit LoongArchMCAsmInfo(const Triple &TargetTriple,
-                              const MCTargetOptions &Options);
+  explicit LoongArchMCAsmInfoELF(const Triple &TargetTriple,
+                                 const MCTargetOptions &Options);
+};
+
+class LoongArchMCAsmInfoMicrosoftCOFF : public MCAsmInfoMicrosoft {
+public:
+  explicit LoongArchMCAsmInfoMicrosoftCOFF(const Triple &TargetTriple,
+                                           const MCTargetOptions &Options);
 };
 
 namespace LoongArch {
