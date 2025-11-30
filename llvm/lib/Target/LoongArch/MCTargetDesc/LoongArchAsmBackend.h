@@ -31,12 +31,13 @@ class LoongArchAsmBackend : public MCAsmBackend {
   bool isPCRelFixupResolved(const MCSymbol *SymA, const MCFragment &F);
 
 protected:
+  const Triple TheTriple;
   const MCTargetOptions &TargetOptions;
   bool Is64Bit;
 
 public:
-  LoongArchAsmBackend(const MCSubtargetInfo &STI, bool Is64Bit,
-                      const MCTargetOptions &Options);
+  LoongArchAsmBackend(const MCSubtargetInfo &STI, const Triple &TT,
+                      bool Is64Bit, const MCTargetOptions &Options);
 
   void addReloc(const MCFragment &, const MCFixup &, const MCValue &,
                 uint64_t &FixedValue, bool IsResolved);
