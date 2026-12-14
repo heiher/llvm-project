@@ -276,6 +276,9 @@ Makes programs 10x faster by doing Special New Thing.
 
 * DWARF fission is now compatible with linker relaxations, allowing `-gsplit-dwarf` and `-mrelax`
   to be used together when building for the LoongArch platform.
+* A `preserve_most` function no longer preserves the registers it uses to
+  return a value. Restoring R4 and R5 in the epilogue could clobber the return
+  value.
 
 ### Changes to the MIPS Backend
 
